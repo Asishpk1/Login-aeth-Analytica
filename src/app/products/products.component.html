@@ -1,0 +1,22 @@
+<div class="p-5 mb-3">
+    <div class="mb-5">
+        <h1>Hello {{username}}</h1>
+        <span class="text-secondary">Search Products</span>
+        <input [(ngModel)]="searchkey" (input)="filterProducts()" type="text" class="form-control" placeholder="search products">
+    </div>
+<div class="d-flex flex-wrap gap-3 justify-content-around">
+   @for (product of filteredProducts; track $index) {
+     <div class="card" style="width: 18rem;">
+  <img [src]="product.images[0]" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product.title}}</h5>
+    <p class="card-text">{{product.description}}</p>
+    <div class="d-flex justify-content-around align-items-center">
+        <span>$ {{product.price}}</span>
+        <button (click)="viewProduct(product.id)" class="btn bg-primary text-light">View details</button>
+    </div>
+  </div>
+</div>
+   }
+</div>
+</div>

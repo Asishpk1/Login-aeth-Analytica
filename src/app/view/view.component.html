@@ -1,0 +1,18 @@
+<div class="p-5">
+    <div class="row">
+        <div class="col-md-6 border border-4 rounded">
+            <img [src]="productDetails.images[0]" alt="" class="w-100">
+        </div>
+        <div class="col-md-6 p-5">
+            <h2>{{productDetails.title}}</h2>
+            <h6>{{productDetails.brand}}</h6>
+            <p>{{productDetails.description}}</p>
+            <h6>🌟 {{productDetails.rating}}</h6>
+            <h6>$ {{productDetails.price}}</h6>
+            <h6 class="mt-3">Reviews</h6>
+            @for (review of productDetails?.reviews; track $index) {
+                <p style="font-style: italic;">{{review.comment}}</p>
+            }
+        </div>
+    </div>
+</div>
